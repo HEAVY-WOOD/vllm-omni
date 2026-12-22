@@ -4183,8 +4183,9 @@ class OmniOpenAIServingChat(OpenAIServingChat, AudioMixin):
                     messages.append({"role": getattr(msg, "role", "user"), "content": getattr(msg, "content", "")})
 
             # Extract prompt and multimodal inputs from messages
+            is_bagel = self._resolve_multistage_model_class_name(self._diffusion_engine) == "BagelPipeline"
             prompt, reference_images, reference_videos, reference_audios = self._extract_diffusion_prompt_and_media(
-                messages
+                messages, require_image_data_urls=is_bagel
             )
 
             # Reference: text_to_image.py and text_to_video.py for supported parameters
@@ -4616,11 +4617,14 @@ class OmniOpenAIServingChat(OpenAIServingChat, AudioMixin):
     def _extract_diffusion_prompt_and_media(
         self,
         messages: list[dict[str, Any]],
+        *,
+        require_image_data_urls: bool = False,
     ) -> tuple[str, list[str], list[str], list[str]]:
         """Extract text prompt and multimodal inputs from chat messages.
 
         Args:
             messages: List of chat messages
+            require_image_data_urls: Reject unsupported URLs before later references can change position.
 
         Returns:
             Tuple of (prompt_text, list_of_base64_images, list_of_video_urls, list_of_audio_urls)
@@ -4657,6 +4661,10 @@ class OmniOpenAIServingChat(OpenAIServingChat, AudioMixin):
                         # Handle {"type": "image_url", "image_url": {"url": "..."}}
                         elif item.get("type") == "image_url":
                             url = item.get("image_url", {}).get("url", "")
+                            if require_image_data_urls and (not url.startswith("data:image/") or "," not in url):
+                                raise OmniClientError(
+                                    f"Expected a base64 data URL for reference image {len(images) + 1}."
+                                )
                             if url.startswith("data:image"):
                                 try:
                                     _, b64_data = url.split(",", 1)

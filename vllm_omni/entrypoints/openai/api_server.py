@@ -2784,7 +2784,7 @@ async def edit_images(
         # Reject oversized multi-image edit requests before fetching or decoding
         # any inputs. This keeps over-limit URL requests from burning network,
         # CPU, and memory on work that will be rejected anyway.
-        max_input_images = _get_max_edit_input_images(raw_request, engine_client)
+        max_input_images = _get_max_edit_input_images(raw_request, engine_client, multi_stage=len(stage_configs) > 1)
         if max_input_images is not None and len(input_images_list) > max_input_images:
             detail = (
                 "Received multiple input images. Only a single image is supported by this model."

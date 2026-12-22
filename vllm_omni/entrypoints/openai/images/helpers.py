@@ -23,6 +23,7 @@ See ``images/README.md`` (utils vs helpers, no overlap).
 
 import io
 import json
+from collections.abc import Sequence
 from http import HTTPStatus
 from numbers import Integral
 from typing import Any
@@ -49,12 +50,15 @@ from vllm_omni.entrypoints.openai.protocol.images import (
 logger = init_logger(__name__)
 
 
-def _get_max_edit_input_images(raw_request: Request, engine_client: Any) -> int | None:
+def _get_max_edit_input_images(raw_request: Request, engine_client: Any, *, multi_stage: bool) -> int | None:
     od_config = _get_diffusion_od_config(raw_request, engine_client)
     if od_config is None:
         # Preserve the existing compatibility behavior when the diffusion
         # config is not exposed on the serving surface.
         return None
+
+    if multi_stage and getattr(od_config, "model_class_name", None) == "BagelPipeline":
+        return 1
 
     supports_multimodal_inputs = getattr(od_config, "supports_multimodal_inputs", None)
     if not isinstance(supports_multimodal_inputs, bool):
@@ -189,7 +193,7 @@ def _generated_size_str(images: list[Any], fallback: str | None) -> str | None:
 
 
 async def _load_input_images(
-    inputs: list[str],
+    inputs: Sequence[str | UploadFile],
     *,
     normalize_rgb: bool = True,
 ) -> list[Image.Image]:
@@ -230,7 +234,7 @@ async def _load_input_images(
                 raise ValueError(f"Failed to download image from URL {inp}: {e}") from e
 
         # 3. UploadFile
-        elif hasattr(inp, "file"):
+        elif not isinstance(inp, str) and hasattr(inp, "file"):
             try:
                 img_data = await inp.read()
                 img = open_image(io.BytesIO(img_data))

@@ -1965,6 +1965,106 @@ def test_image_edit_rejects_multiple_images_when_model_does_not_support_them(asy
     assert engine.captured_prompt is None
 
 
+@pytest.fixture
+def bagel_multi_image_config():
+    return SimpleNamespace(
+        model_class_name="BagelPipeline", supports_multimodal_inputs=True, max_multimodal_image_inputs=4
+    )
+
+
+def test_two_stage_bagel_rejects_extra_images_before_loading(async_omni_test_client, bagel_multi_image_config, mocker):
+    engine = async_omni_test_client.app.state.engine_client
+    engine.od_config = bagel_multi_image_config
+    load = mocker.patch(
+        "vllm_omni.entrypoints.openai.api_server._load_input_images", wraps=image_helpers._load_input_images
+    )
+    response = async_omni_test_client.post(
+        "/v1/images/edits",
+        files=[("image", make_test_image_bytes((size, size))) for size in (16, 32)],
+        data={"prompt": "edit"},
+    )
+
+    assert response.status_code == 400
+    assert "Only a single image" in response.json()["detail"]
+    load.assert_not_called()
+    assert engine.captured_prompt is None
+
+
+def test_single_stage_bagel_uses_diffusion_image_limit(test_client, bagel_multi_image_config):
+    engine = test_client.app.state.engine_client
+    engine.od_config = bagel_multi_image_config
+    files = [("image", make_test_image_bytes((size, size))) for size in (16, 32, 48, 64)]
+    response = test_client.post("/v1/images/edits", files=files, data={"prompt": "edit"})
+
+    assert response.status_code == 200, response.text
+    assert [im.width for im in engine.captured_prompt["multi_modal_data"]["image"]] == [16, 32, 48, 64]
+    response = test_client.post("/v1/images/edits", files=files + [("image", b"extra")], data={"prompt": "edit"})
+    assert response.status_code == 400
+    assert "At most 4 images" in response.json()["detail"]
+    assert engine.generate_calls == 1
+
+
+def _post_reference_chat(client, config, urls):
+    state = client.app.state
+    engine = state.engine_client
+    engine.stage_configs = state.stage_configs
+    engine.od_config = config
+    state.openai_serving_chat = OmniOpenAIServingChat.for_diffusion(engine, model_name="test")
+    content = [{"type": "image_url", "image_url": {"url": url}} for url in urls]
+    content.append({"type": "text", "text": "edit"})
+    return client.post(
+        "/v1/chat/completions",
+        json={"model": "test", "messages": [{"role": "user", "content": content}], "modalities": ["image"]},
+    )
+
+
+def _reference_url(color: str) -> str:
+    return "data:image/png;base64," + encode_image_base64(Image.new("RGB", (2, 2), color))
+
+
+def test_bagel_chat_rejects_unsupported_reference_with_current_metadata(test_client, tmp_path):
+    from vllm_omni.diffusion.data import OmniDiffusionConfig
+
+    config = OmniDiffusionConfig(model=str(tmp_path), model_class_name="BagelPipeline")
+    config.update_multimodal_support()
+    response = _post_reference_chat(test_client, config, [_reference_url("red"), "https://example.invalid/second.png"])
+
+    assert response.status_code == 400
+    assert "image 2" in response.json()["error"]["message"]
+    assert test_client.app.state.engine_client.generate_calls == 0
+
+
+@pytest.mark.parametrize("bad_url", ["https://example.invalid/second.png", "data:image/png;base64"])
+def test_bagel_chat_rejects_unsupported_reference_by_position(test_client, bagel_multi_image_config, bad_url):
+    urls = [_reference_url("red"), bad_url, _reference_url("blue")]
+    response = _post_reference_chat(test_client, bagel_multi_image_config, urls)
+
+    assert response.status_code == 400
+    assert "image 2" in response.json()["error"]["message"]
+    assert test_client.app.state.engine_client.generate_calls == 0
+
+
+def test_bagel_chat_keeps_valid_references_in_order(test_client, bagel_multi_image_config):
+    response = _post_reference_chat(
+        test_client, bagel_multi_image_config, [_reference_url("red"), _reference_url("blue")]
+    )
+
+    assert response.status_code == 200, response.text
+    images = test_client.app.state.engine_client.captured_prompt["multi_modal_data"]["image"]
+    assert [im.getpixel((0, 0)) for im in images] == [(255, 0, 0), (0, 0, 255)]
+
+
+def test_qwen_chat_keeps_existing_unsupported_reference_handling(test_client):
+    config = SimpleNamespace(model_class_name="QwenImage21Pipeline", supports_multimodal_inputs=True)
+    response = _post_reference_chat(
+        test_client, config, [_reference_url("red"), "unsupported://second", _reference_url("blue")]
+    )
+
+    assert response.status_code == 200, response.text
+    images = test_client.app.state.engine_client.captured_prompt["multi_modal_data"]["image"]
+    assert [im.getpixel((0, 0)) for im in images] == [(255, 0, 0), (0, 0, 255)]
+
+
 def test_image_edit_rejects_model_mismatch(test_client):
     img_bytes = make_test_image_bytes((16, 16))
     response = test_client.post(
