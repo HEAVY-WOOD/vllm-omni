@@ -1,0 +1,49 @@
+{
+  "vllm_omni": {
+    "before": "c887de2b199c59ec0de2f313e0b73274ab755d63",
+    "after": "e46f18eb77e635c7804d206c2207d97d4676a095"
+  },
+  "model": "Qwen/Qwen2.5-Omni-3B",
+  "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+  "load_format": "dummy",
+  "os": "Linux",
+  "python": "3.12.16",
+  "cuda_toolkit": "13.2",
+  "gpu": [
+    "NVIDIA GeForce RTX 3090 24 GiB",
+    "NVIDIA GeForce RTX 3090 24 GiB"
+  ],
+  "stage_to_gpu": [
+    0,
+    1,
+    0
+  ],
+  "packages": {
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.0",
+    "vllm": "0.35.0"
+  },
+  "mooncake_build_by_pool": {
+    "cpu": "mooncake-transfer-engine-non-cuda==0.3.14",
+    "cuda": "mooncake-transfer-engine-cuda13==0.3.14"
+  },
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "0,1",
+    "MC13079_PORT": "42180",
+    "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+    "VLLM_HOST_IP": "127.0.0.1",
+    "MC_TCP_BIND_ADDRESS": "127.0.0.1",
+    "NCCL_SOCKET_IFNAME": "lo",
+    "GLOO_SOCKET_IFNAME": "lo",
+    "NCCL_IB_DISABLE": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "NUMEXPR_NUM_THREADS": "1",
+    "MAX_JOBS": "2",
+    "TORCHINDUCTOR_COMPILE_THREADS": "2"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "probe-before": {
+    "which": "before",
+    "receiver": {
+      "physical_gpu": 1,
+      "capacity": 16785408,
+      "cuda": true,
+      "registered": true,
+      "protocol": "tcp"
+    },
+    "single": {
+      "sender": {
+        "physical_gpu": 0,
+        "capacity": 4096,
+        "cuda": true,
+        "registered": true,
+        "protocol": "tcp"
+      },
+      "reclaimed": 0,
+      "free_after_release": 0,
+      "first_followup_ok": false,
+      "retry_after_explicit_cleanup": true,
+      "final_free": 4096,
+      "bytes_checked": 128,
+      "serialized_and_raw_ok": true
+    },
+    "race": [],
+    "confirmed_overlaps": 0,
+    "passed": true,
+    "commit": "c887de2b199c59ec0de2f313e0b73274ab755d63",
+    "gpu_indices": [
+      0,
+      1
+    ]
+  },
+  "probe-after": {
+    "which": "after",
+    "receiver": {
+      "physical_gpu": 1,
+      "capacity": 16785408,
+      "cuda": true,
+      "registered": true,
+      "protocol": "tcp"
+    },
+    "single": {
+      "sender": {
+        "physical_gpu": 0,
+        "capacity": 4096,
+        "cuda": true,
+        "registered": true,
+        "protocol": "tcp"
+      },
+      "reclaimed": 1,
+      "free_after_release": 4096,
+      "first_followup_ok": true,
+      "retry_after_explicit_cleanup": false,
+      "final_free": 4096,
+      "bytes_checked": 128,
+      "serialized_and_raw_ok": true
+    },
+    "race": [
+      {
+        "run": 1,
+        "confirmed": true,
+        "rx_start": 134273,
+        "rx_end": 265761,
+        "reclaimed": 1,
+        "free_during": 4096,
+        "active_bytes": 16777216,
+        "other_bytes": 128,
+        "final_free": 16785408
+      },
+      {
+        "run": 2,
+        "confirmed": true,
+        "rx_start": 131459,
+        "rx_end": 263000,
+        "reclaimed": 1,
+        "free_during": 4096,
+        "active_bytes": 16777216,
+        "other_bytes": 128,
+        "final_free": 16785408
+      },
+      {
+        "run": 3,
+        "confirmed": true,
+        "rx_start": 197308,
+        "rx_end": 394384,
+        "reclaimed": 1,
+        "free_during": 4096,
+        "active_bytes": 16777216,
+        "other_bytes": 128,
+        "final_free": 16785408
+      }
+    ],
+    "confirmed_overlaps": 3,
+    "passed": true,
+    "commit": "e46f18eb77e635c7804d206c2207d97d4676a095",
+    "gpu_indices": [
+      0,
+      1
+    ]
+  },
+  "before": {
+    "which": "before",
+    "passed": true,
+    "issues": [],
+    "errors": [],
+    "requests": {
+      "text": 100,
+      "speech": 100,
+      "disconnect": 100,
+      "recovery": 1
+    },
+    "verified_speech_both_hops": 101,
+    "confirmed_aborts": 100,
+    "confirmed_aborts_with_stage0_release": 100,
+    "unread_stage0": 100,
+    "unread_stage0_over_1MiB": 7,
+    "held_over_3s": 100,
+    "ttl_all": 100,
+    "held_to_ttl_stage0": 100,
+    "reclaimed_before_ttl_stage0": 0,
+    "max_reclaim_s": null,
+    "pools": {
+      "0": {
+        "samples": 763,
+        "capacity": 536870912,
+        "min_free": 363167744,
+        "final_free": 536870912,
+        "max_pending": 100
+      },
+      "1": {
+        "samples": 762,
+        "capacity": 536870912,
+        "min_free": 512110592,
+        "final_free": 536870912,
+        "max_pending": 1
+      }
+    },
+    "service_exit": 0,
+    "commit": "c887de2b199c59ec0de2f313e0b73274ab755d63",
+    "gpu_indices": [
+      0,
+      1
+    ]
+  },
+  "after": {
+    "which": "after",
+    "passed": true,
+    "issues": [],
+    "errors": [],
+    "requests": {
+      "text": 100,
+      "speech": 100,
+      "disconnect": 100,
+      "recovery": 1
+    },
+    "verified_speech_both_hops": 101,
+    "confirmed_aborts": 100,
+    "confirmed_aborts_with_stage0_release": 100,
+    "unread_stage0": 100,
+    "unread_stage0_over_1MiB": 5,
+    "held_over_3s": 0,
+    "ttl_all": 0,
+    "held_to_ttl_stage0": 0,
+    "reclaimed_before_ttl_stage0": 100,
+    "max_reclaim_s": 0.00047,
+    "pools": {
+      "0": {
+        "samples": 666,
+        "capacity": 536870912,
+        "min_free": 512110592,
+        "final_free": 536870912,
+        "max_pending": 1
+      },
+      "1": {
+        "samples": 665,
+        "capacity": 536870912,
+        "min_free": 512110592,
+        "final_free": 536870912,
+        "max_pending": 0
+      }
+    },
+    "service_exit": 0,
+    "commit": "e46f18eb77e635c7804d206c2207d97d4676a095",
+    "gpu_indices": [
+      0,
+      1
+    ]
+  }
+}

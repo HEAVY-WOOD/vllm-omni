@@ -1,0 +1,12 @@
+PROBE {"phase": "initialize GPU workers", "part": "after"}
+Using TCP transport (no HCA detected)
+Using TCP transport (no HCA detected)
+PROBE {"phase": "published pool ready", "part": "after", "physical_gpu": 0, "capacity": 4096, "cuda": true, "registered": true, "protocol": "tcp"}
+PROBE {"phase": "payload checked", "part": "after", "serialized": false, "wire_payload": 2048, "loopback_rx": 5113}
+PROBE {"phase": "payload checked", "part": "after", "serialized": true, "wire_payload": 2123, "loopback_rx": 2587}
+PROBE {"phase": "unread and reuse checked", "part": "after", "sender": {"physical_gpu": 0, "capacity": 4096, "cuda": true, "registered": true, "protocol": "tcp"}, "reclaimed": 1, "free_after_release": 4096, "first_followup_ok": true, "retry_after_explicit_cleanup": false, "final_free": 4096, "bytes_checked": 128, "serialized_and_raw_ok": true}
+Using TCP transport (no HCA detected)
+PROBE {"phase": "transfer overlap", "part": "after", "run": 1, "confirmed": true, "rx_start": 134273, "rx_end": 265761, "reclaimed": 1, "free_during": 4096, "active_bytes": 16777216, "other_bytes": 128, "final_free": 16785408}
+PROBE {"phase": "transfer overlap", "part": "after", "run": 2, "confirmed": true, "rx_start": 131459, "rx_end": 263000, "reclaimed": 1, "free_during": 4096, "active_bytes": 16777216, "other_bytes": 128, "final_free": 16785408}
+PROBE {"phase": "transfer overlap", "part": "after", "run": 3, "confirmed": true, "rx_start": 197308, "rx_end": 394384, "reclaimed": 1, "free_during": 4096, "active_bytes": 16777216, "other_bytes": 128, "final_free": 16785408}
+PROBE {"phase": "complete", "part": "after", "passed": true, "overlaps": 3}

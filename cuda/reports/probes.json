@@ -1,0 +1,59 @@
+{
+  "before": {
+    "cuda_verified": true,
+    "control_payloads": [
+      {
+        "phase": "payload checked",
+        "part": "before",
+        "serialized": false,
+        "wire_payload": 2048,
+        "loopback_rx": 5113
+      },
+      {
+        "phase": "payload checked",
+        "part": "before",
+        "serialized": true,
+        "wire_payload": 2123,
+        "loopback_rx": 2587
+      }
+    ],
+    "free_after_release": 0,
+    "immediate_reuse": false,
+    "confirmed_overlaps": 0,
+    "attempted_overlap": 0,
+    "received_sizes": {
+      "2048": 1,
+      "2123": 1,
+      "128": 1
+    }
+  },
+  "after": {
+    "cuda_verified": true,
+    "control_payloads": [
+      {
+        "phase": "payload checked",
+        "part": "after",
+        "serialized": false,
+        "wire_payload": 2048,
+        "loopback_rx": 5113
+      },
+      {
+        "phase": "payload checked",
+        "part": "after",
+        "serialized": true,
+        "wire_payload": 2123,
+        "loopback_rx": 2587
+      }
+    ],
+    "free_after_release": 4096,
+    "immediate_reuse": true,
+    "confirmed_overlaps": 3,
+    "attempted_overlap": 3,
+    "received_sizes": {
+      "2048": 1,
+      "2123": 1,
+      "128": 4,
+      "16777216": 3
+    }
+  }
+}

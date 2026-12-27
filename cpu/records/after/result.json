@@ -1,0 +1,39 @@
+{
+  "which": "after",
+  "passed": true,
+  "issues": [],
+  "errors": [],
+  "requests": {
+    "text": 100,
+    "speech": 100,
+    "disconnect": 100,
+    "recovery": 1
+  },
+  "verified_speech_both_hops": 101,
+  "confirmed_aborts": 100,
+  "confirmed_aborts_with_stage0_release": 100,
+  "unread_stage0": 100,
+  "unread_stage0_over_1MiB": 5,
+  "held_over_3s": 0,
+  "ttl_all": 0,
+  "held_to_ttl_stage0": 0,
+  "reclaimed_before_ttl_stage0": 100,
+  "max_reclaim_s": 0.00055,
+  "pools": {
+    "0": {
+      "samples": 664,
+      "capacity": 536870912,
+      "min_free": 512110592,
+      "final_free": 536870912,
+      "max_pending": 1
+    },
+    "1": {
+      "samples": 662,
+      "capacity": 536870912,
+      "min_free": 512110592,
+      "final_free": 536870912,
+      "max_pending": 1
+    }
+  },
+  "service_exit": 0
+}

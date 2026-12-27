@@ -1,0 +1,60 @@
+# Qwen2.5-Omni 3B dummy: real GPU workers, host pools and native TCP.
+# In the private network, the middle stage must both pull 0 and publish to 2.
+# One MRv2 connector per worker. Bind its own port at worker startup.
+base_config: ../src/after/vllm_omni/deploy/qwen2_5_omni.yaml
+async_chunk: false
+connectors:
+  thinker:
+    name: MooncakeTransferEngineConnector
+    extra:
+      host: "127.0.0.1"
+      role: sender
+      protocol: tcp
+      zmq_port: "$MC13079_PORT"
+      sender_host: "127.0.0.1"
+      sender_zmq_port: 42180
+      memory_pool_device: cpu
+      memory_pool_size: 536870912
+      buffer_ttl_seconds: 60
+  talker:
+    name: MooncakeTransferEngineConnector
+    extra:
+      host: "127.0.0.1"
+      protocol: tcp
+      zmq_port: 42180
+      sender_host: "127.0.0.1"
+      sender_zmq_port: 42181
+      memory_pool_device: cpu
+      memory_pool_size: 134217728
+      buffer_ttl_seconds: 60
+stages:
+  - stage_id: 0
+    devices: "0"
+    env: {MC13079_PORT: "42180"}
+    gpu_memory_utilization: 0.68
+    max_model_len: 4096
+    max_num_batched_tokens: 4096
+    max_num_seqs: 1
+    load_format: dummy
+    enforce_eager: true
+    output_connectors: {to_stage_1: thinker}
+  - stage_id: 1
+    devices: "1"
+    env: {MC13079_PORT: "42181"}
+    gpu_memory_utilization: 0.65
+    max_model_len: 4096
+    max_num_batched_tokens: 4096
+    max_num_seqs: 1
+    load_format: dummy
+    enforce_eager: true
+    default_sampling_params: {max_tokens: 40}
+    input_connectors: {from_stage_0: thinker}
+    output_connectors: {to_stage_2: talker}
+  - stage_id: 2
+    devices: "0"
+    gpu_memory_utilization: 0.20
+    max_num_batched_tokens: 4096
+    max_num_seqs: 1
+    load_format: dummy
+    enforce_eager: true
+    input_connectors: {from_stage_1: talker}

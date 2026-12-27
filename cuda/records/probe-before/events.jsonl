@@ -1,0 +1,13 @@
+{"t":0.19466615794226527,"pid":1,"stage":1,"event":"init","can_put":false,"port":50051,"peer":null,"protocol":"tcp","pool":"cuda:0","cap":16785408,"is_cuda":true,"visible":"1","registered":true,"source":"/src/before/vllm_omni/distributed/omni_connectors/connectors/mooncake_transfer_engine_connector.py","ttl":60.0}
+{"t":0.2825208529829979,"pid":2,"stage":0,"event":"init","can_put":true,"port":42185,"peer":null,"protocol":"tcp","pool":"cuda:0","cap":4096,"is_cuda":true,"visible":"0","registered":true,"source":"/src/before/vllm_omni/distributed/omni_connectors/connectors/mooncake_transfer_engine_connector.py","ttl":60.0}
+{"t":0.28285539988428354,"pid":2,"stage":0,"event":"pool","free":4096,"capacity":4096,"pending":{},"active":[]}
+{"t":0.2869126950390637,"pid":2,"stage":0,"event":"put","key":"control0_0_0@0_1","size":2048,"ok":true}
+{"t":0.29989826399832964,"pid":1,"stage":1,"event":"get","key":"control0_0_0@0_1","size":2048,"ok":true}
+{"t":0.3012365319300443,"pid":2,"stage":0,"event":"put","key":"control1_0_0@0_1","size":2123,"ok":true}
+{"t":0.30192651809193194,"pid":1,"stage":1,"event":"get","key":"control1_0_0@0_1","size":2123,"ok":true}
+{"t":0.30441499897278845,"pid":2,"stage":0,"event":"put","key":"A_0_0@0_1","size":128,"ok":true}
+{"t":0.3044559720437974,"pid":2,"stage":0,"event":"release","ids":["A"],"count":0}
+{"t":0.304473188938573,"pid":2,"stage":0,"event":"release","ids":["A"],"count":0}
+{"t":0.30457427608780563,"pid":2,"stage":0,"event":"put","key":"B_0_0@0_1","size":0,"ok":false}
+{"t":0.3046575889457017,"pid":2,"stage":0,"event":"put","key":"B_0_0@0_1","size":128,"ok":true}
+{"t":0.3052230339962989,"pid":1,"stage":1,"event":"get","key":"B_0_0@0_1","size":128,"ok":true}

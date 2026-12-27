@@ -1,0 +1,9 @@
+PROBE {"phase": "initialize GPU workers", "part": "before"}
+Using TCP transport (no HCA detected)
+Using TCP transport (no HCA detected)
+PROBE {"phase": "published pool ready", "part": "before", "physical_gpu": 0, "capacity": 4096, "cuda": true, "registered": true, "protocol": "tcp"}
+PROBE {"phase": "payload checked", "part": "before", "serialized": false, "wire_payload": 2048, "loopback_rx": 5113}
+PROBE {"phase": "payload checked", "part": "before", "serialized": true, "wire_payload": 2123, "loopback_rx": 2587}
+Pool exhausted, cannot put data size 128
+PROBE {"phase": "unread and reuse checked", "part": "before", "sender": {"physical_gpu": 0, "capacity": 4096, "cuda": true, "registered": true, "protocol": "tcp"}, "reclaimed": 0, "free_after_release": 0, "first_followup_ok": false, "retry_after_explicit_cleanup": true, "final_free": 4096, "bytes_checked": 128, "serialized_and_raw_ok": true}
+PROBE {"phase": "complete", "part": "before", "passed": true, "overlaps": 0}

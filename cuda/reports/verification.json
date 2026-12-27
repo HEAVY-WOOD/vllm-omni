@@ -1,0 +1,227 @@
+{
+  "before": {
+    "groups": {
+      "text": {
+        "http200": 100,
+        "audio": 0,
+        "closed_early": 0,
+        "server_aborts": 0,
+        "release_notified": 100,
+        "received_stage0": 0,
+        "unread_stage0": 0,
+        "unread_bytes_histogram": {},
+        "ttl": 0,
+        "observed_abort": 0,
+        "observed_release": 0,
+        "free_before_ttl": 0,
+        "held_3s_after_release": 0
+      },
+      "speech": {
+        "http200": 100,
+        "audio": 100,
+        "closed_early": 0,
+        "server_aborts": 0,
+        "release_notified": 100,
+        "received_stage0": 100,
+        "unread_stage0": 0,
+        "unread_bytes_histogram": {},
+        "ttl": 0,
+        "observed_abort": 0,
+        "observed_release": 0,
+        "free_before_ttl": 0,
+        "held_3s_after_release": 0
+      },
+      "disconnect": {
+        "http200": 100,
+        "audio": 0,
+        "closed_early": 100,
+        "server_aborts": 100,
+        "release_notified": 100,
+        "received_stage0": 0,
+        "unread_stage0": 100,
+        "unread_bytes_histogram": {
+          "55": 93,
+          "24757295": 7
+        },
+        "ttl": 100,
+        "observed_abort": 100,
+        "observed_release": 100,
+        "free_before_ttl": 0,
+        "held_3s_after_release": 100
+      },
+      "recovery": {
+        "http200": 1,
+        "audio": 1,
+        "closed_early": 0,
+        "server_aborts": 0,
+        "release_notified": 1,
+        "received_stage0": 1,
+        "unread_stage0": 0,
+        "unread_bytes_histogram": {},
+        "ttl": 0,
+        "observed_abort": 0,
+        "observed_release": 0,
+        "free_before_ttl": 0,
+        "held_3s_after_release": 0
+      }
+    },
+    "peak_unread_and_pending": 100,
+    "pool_capacity": 536870912,
+    "min_sampled_free": 363167744,
+    "final_free": 536870912,
+    "ttl_all": 100,
+    "cleanup_entries": 0,
+    "final_pending": 0,
+    "final_active": 0,
+    "stage_gpu_map": {
+      "0": 0,
+      "1": 1,
+      "2": 0
+    },
+    "cuda_registered": true,
+    "after_disconnects_before_recovery": [
+      {
+        "free_bytes": 363167744,
+        "pending": 100,
+        "active": 0
+      },
+      {
+        "free_bytes": 363167744,
+        "pending": 100,
+        "active": 0
+      }
+    ],
+    "observation_after_recovery_s": 75.89,
+    "gpu_indices": [
+      0,
+      1
+    ],
+    "revision": "c887de2b199c59ec0de2f313e0b73274ab755d63",
+    "release_to_last_held_sample_min_s": 59.734,
+    "max_observed_put_to_cleanup_ms": null,
+    "median_observed_put_to_cleanup_ms": null,
+    "combined_unread_bytes": 173306180,
+    "aligned_unread_bytes": 173703168,
+    "received_bytes_matched_by_size": 2500505985,
+    "sha256": {
+      "events.jsonl": "add1263208331109daa38eacfe9ba2cd08564f190fc5d75b2f616e1a8d851ce1",
+      "requests.jsonl": "a8ce71597bfaa6411aa9ad449aebe2acf2be062f0e667ff041ed200c3d3185f5",
+      "server.log": "5b45851d555c30ef446a24029c72041ca43b3d32368ad588013b6b6b20884bfc"
+    }
+  },
+  "after": {
+    "groups": {
+      "text": {
+        "http200": 100,
+        "audio": 0,
+        "closed_early": 0,
+        "server_aborts": 0,
+        "release_notified": 100,
+        "received_stage0": 0,
+        "unread_stage0": 0,
+        "unread_bytes_histogram": {},
+        "ttl": 0,
+        "observed_abort": 0,
+        "observed_release": 0,
+        "free_before_ttl": 0,
+        "held_3s_after_release": 0
+      },
+      "speech": {
+        "http200": 100,
+        "audio": 100,
+        "closed_early": 0,
+        "server_aborts": 0,
+        "release_notified": 100,
+        "received_stage0": 100,
+        "unread_stage0": 0,
+        "unread_bytes_histogram": {},
+        "ttl": 0,
+        "observed_abort": 0,
+        "observed_release": 0,
+        "free_before_ttl": 0,
+        "held_3s_after_release": 0
+      },
+      "disconnect": {
+        "http200": 100,
+        "audio": 0,
+        "closed_early": 100,
+        "server_aborts": 100,
+        "release_notified": 100,
+        "received_stage0": 0,
+        "unread_stage0": 100,
+        "unread_bytes_histogram": {
+          "55": 95,
+          "24757295": 5
+        },
+        "ttl": 0,
+        "observed_abort": 100,
+        "observed_release": 100,
+        "free_before_ttl": 100,
+        "held_3s_after_release": 0
+      },
+      "recovery": {
+        "http200": 1,
+        "audio": 1,
+        "closed_early": 0,
+        "server_aborts": 0,
+        "release_notified": 1,
+        "received_stage0": 1,
+        "unread_stage0": 0,
+        "unread_bytes_histogram": {},
+        "ttl": 0,
+        "observed_abort": 0,
+        "observed_release": 0,
+        "free_before_ttl": 0,
+        "held_3s_after_release": 0
+      }
+    },
+    "peak_unread_and_pending": 1,
+    "pool_capacity": 536870912,
+    "min_sampled_free": 512110592,
+    "final_free": 536870912,
+    "ttl_all": 0,
+    "cleanup_entries": 100,
+    "final_pending": 0,
+    "final_active": 0,
+    "stage_gpu_map": {
+      "0": 0,
+      "1": 1,
+      "2": 0
+    },
+    "cuda_registered": true,
+    "after_disconnects_before_recovery": [
+      {
+        "free_bytes": 536870912,
+        "pending": 0,
+        "active": 0
+      },
+      {
+        "free_bytes": 536870912,
+        "pending": 0,
+        "active": 0
+      },
+      {
+        "free_bytes": 536870912,
+        "pending": 0,
+        "active": 0
+      }
+    ],
+    "observation_after_recovery_s": 75.56,
+    "gpu_indices": [
+      0,
+      1
+    ],
+    "revision": "e46f18eb77e635c7804d206c2207d97d4676a095",
+    "release_to_last_held_sample_min_s": null,
+    "max_observed_put_to_cleanup_ms": 0.471,
+    "median_observed_put_to_cleanup_ms": 0.1045,
+    "combined_unread_bytes": 123791700,
+    "aligned_unread_bytes": 124190720,
+    "received_bytes_matched_by_size": 2500505985,
+    "sha256": {
+      "events.jsonl": "fb420e262806df1e718e0d6d5f31f5049e3cc6df036eb08c2af52bf6bbbf8d64",
+      "requests.jsonl": "0e61091acd06e74ea470ac08f472ef0ad74e55709882eee72fb02d365aa043a0",
+      "server.log": "bbd9f51d1bcd57b0d84246f6a49368f158328026d405cbdc93cdef20f7b213e0"
+    }
+  }
+}

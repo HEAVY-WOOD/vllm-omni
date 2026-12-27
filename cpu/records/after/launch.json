@@ -1,0 +1,33 @@
+{
+  "command": [
+    "vllm",
+    "serve",
+    "$MODEL",
+    "--omni",
+    "--served-model-name",
+    "Qwen/Qwen2.5-Omni-3B",
+    "--deploy-config",
+    "config/after.yaml",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "42160",
+    "--stage-init-timeout",
+    "900",
+    "--init-timeout",
+    "900"
+  ],
+  "groups": [
+    "text",
+    "speech",
+    "disconnect"
+  ],
+  "count": 100,
+  "ttl": 60,
+  "devices": [
+    0,
+    1,
+    0
+  ],
+  "which": "after"
+}

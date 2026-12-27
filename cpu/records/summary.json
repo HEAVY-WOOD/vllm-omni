@@ -1,0 +1,90 @@
+{
+  "before": {
+    "which": "before",
+    "passed": true,
+    "issues": [],
+    "errors": [],
+    "requests": {
+      "text": 100,
+      "speech": 100,
+      "disconnect": 100,
+      "recovery": 1
+    },
+    "verified_speech_both_hops": 101,
+    "confirmed_aborts": 100,
+    "confirmed_aborts_with_stage0_release": 100,
+    "unread_stage0": 100,
+    "unread_stage0_over_1MiB": 8,
+    "held_over_3s": 100,
+    "ttl_all": 100,
+    "held_to_ttl_stage0": 100,
+    "reclaimed_before_ttl_stage0": 0,
+    "max_reclaim_s": null,
+    "pools": {
+      "0": {
+        "samples": 663,
+        "capacity": 536870912,
+        "min_free": 338411520,
+        "final_free": 536870912,
+        "max_pending": 100
+      },
+      "1": {
+        "samples": 662,
+        "capacity": 536870912,
+        "min_free": 512110592,
+        "final_free": 536870912,
+        "max_pending": 1
+      }
+    },
+    "service_exit": 0,
+    "commit": "c887de2b199c59ec0de2f313e0b73274ab755d63",
+    "gpu_indices": [
+      0,
+      1
+    ]
+  },
+  "after": {
+    "which": "after",
+    "passed": true,
+    "issues": [],
+    "errors": [],
+    "requests": {
+      "text": 100,
+      "speech": 100,
+      "disconnect": 100,
+      "recovery": 1
+    },
+    "verified_speech_both_hops": 101,
+    "confirmed_aborts": 100,
+    "confirmed_aborts_with_stage0_release": 100,
+    "unread_stage0": 100,
+    "unread_stage0_over_1MiB": 5,
+    "held_over_3s": 0,
+    "ttl_all": 0,
+    "held_to_ttl_stage0": 0,
+    "reclaimed_before_ttl_stage0": 100,
+    "max_reclaim_s": 0.00055,
+    "pools": {
+      "0": {
+        "samples": 664,
+        "capacity": 536870912,
+        "min_free": 512110592,
+        "final_free": 536870912,
+        "max_pending": 1
+      },
+      "1": {
+        "samples": 662,
+        "capacity": 536870912,
+        "min_free": 512110592,
+        "final_free": 536870912,
+        "max_pending": 1
+      }
+    },
+    "service_exit": 0,
+    "commit": "e46f18eb77e635c7804d206c2207d97d4676a095",
+    "gpu_indices": [
+      0,
+      1
+    ]
+  }
+}

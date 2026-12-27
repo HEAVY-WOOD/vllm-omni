@@ -1,0 +1,29 @@
+{
+  "which": "before",
+  "receiver": {
+    "physical_gpu": 1,
+    "capacity": 16785408,
+    "cuda": true,
+    "registered": true,
+    "protocol": "tcp"
+  },
+  "single": {
+    "sender": {
+      "physical_gpu": 0,
+      "capacity": 4096,
+      "cuda": true,
+      "registered": true,
+      "protocol": "tcp"
+    },
+    "reclaimed": 0,
+    "free_after_release": 0,
+    "first_followup_ok": false,
+    "retry_after_explicit_cleanup": true,
+    "final_free": 4096,
+    "bytes_checked": 128,
+    "serialized_and_raw_ok": true
+  },
+  "race": [],
+  "confirmed_overlaps": 0,
+  "passed": true
+}
