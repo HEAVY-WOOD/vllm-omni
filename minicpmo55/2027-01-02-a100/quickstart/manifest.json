@@ -1,0 +1,44 @@
+{
+  "config_sha256": "c4be68bf9f475e260f47dd60ffb37d9eea5fbd1a7d36c05dd2e99d45a44d418d",
+  "bytes_on_disk": 71889859420,
+  "shards": 16,
+  "revision": "unknown",
+  "cases": [
+    "cold",
+    "repeat"
+  ],
+  "warmups_per_arm": 1,
+  "measured_per_arm": 2,
+  "batch_invariant": "0",
+  "instructions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "script_sha256": {
+    "__init__.py": "e954772093ac9d696535fa56e60de1de486e6320e4eb578bd9809a7e7bf801c1",
+    "__main__.py": "4854cdfacc9744e1b5c3ffe3a20fe1c1dd899a31e3047207b7eaedda51822152",
+    "preflight.py": "2a1a9f95376b655ad48c918bc55f3b66575145c70f92a3ce0176d8d1eb8fa5fd",
+    "replay.py": "403c55d83e17c73d05c9566e9abded05357bdf02318df2df09b1d83380096299",
+    "results.py": "b63d5f6c54afcb254d91e5651ca8aa301c58bd8a199d246993f058e2d1e4e089",
+    "run.py": "97824436ccf63bfac8bcd3c2d807964861c45ce5d83b4cf47402f94e1e115f43",
+    "scheduler.py": "b9b964f7e48ab41654dfa0765fba99e1d72cf757865f3a43d9435bed4d80f959",
+    "serve.py": "05eb54c5aeeeec2d1e46e2baba47d07b962b2db103d9ac8eaa0e72dda16eea84"
+  },
+  "args": {
+    "mode": "smoke",
+    "rounds": 1,
+    "seed": 13173,
+    "context": 8192,
+    "util": 0.95,
+    "tail": 7,
+    "grace": 3,
+    "startup": 2100,
+    "order": "off,on",
+    "tp": 1
+  },
+  "instructions": null,
+  "redacted": true,
+  "code_tree": "8909291fcce195fcf02002730afc5df615a6874d",
+  "reporter_commit": "b0984118769e085bdf6b2df954e535d804b7ea08",
+  "measurement": "First Stage 0 prefill per fresh session",
+  "model": "MiniCPM-o 5.5",
+  "accelerator": "1 x NVIDIA A100 80GB PCIe",
+  "trace_storage": "trace field on each line in raw.jsonl"
+}

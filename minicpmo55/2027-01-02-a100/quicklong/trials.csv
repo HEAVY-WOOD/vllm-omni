@@ -1,0 +1,5 @@
+arm,index,screen_seed,case,calls,early,first_ms,correct_ms,prompt,static,common,reused,proof,computed,chunks,prefill_ms,block,reset_ok,first_call
+off,0,13173,cold,1,False,4590.362224727869,4590.362224727869,1353,1271,0,0,0,1353,1,144.047231,139264,,"{""arguments"": {""x"": 750, ""y"": 750}, ""name"": ""click""}"
+off,0,13173,repeat,1,False,4665.91414436698,4665.91414436698,1353,1271,0,0,0,1353,1,136.798751,139264,,"{""arguments"": {""x"": 750, ""y"": 750}, ""name"": ""click""}"
+on,0,13173,cold,1,False,4598.5928773880005,4598.5928773880005,1353,1271,0,0,0,1353,1,147.029702,1088,True,"{""arguments"": {""x"": 750, ""y"": 750}, ""name"": ""click""}"
+on,0,13173,repeat,1,False,4596.234831959009,4596.234831959009,1353,1271,1271,1088,1088,265,1,137.960369,1088,,"{""arguments"": {""x"": 750, ""y"": 750}, ""name"": ""click""}"

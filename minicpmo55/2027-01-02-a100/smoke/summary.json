@@ -1,0 +1,164 @@
+{
+  "verdict": "PASS",
+  "issues": [],
+  "groups": [
+    {
+      "case": "cold",
+      "arm": "off",
+      "n": 1,
+      "hits": 0,
+      "mean_reused": 0.0,
+      "prefill_ms": {
+        "n": 1,
+        "p50": 140.146,
+        "p95": null
+      },
+      "correct_ms": {
+        "n": 1,
+        "p50": 4585.637,
+        "p95": null
+      },
+      "timeouts": 0
+    },
+    {
+      "case": "cold",
+      "arm": "on",
+      "n": 1,
+      "hits": 0,
+      "mean_reused": 0.0,
+      "prefill_ms": {
+        "n": 1,
+        "p50": 175.083,
+        "p95": null
+      },
+      "correct_ms": {
+        "n": 1,
+        "p50": 4639.412,
+        "p95": null
+      },
+      "timeouts": 0
+    },
+    {
+      "case": "repeat",
+      "arm": "off",
+      "n": 1,
+      "hits": 0,
+      "mean_reused": 0.0,
+      "prefill_ms": {
+        "n": 1,
+        "p50": 136.486,
+        "p95": null
+      },
+      "correct_ms": {
+        "n": 1,
+        "p50": 4659.25,
+        "p95": null
+      },
+      "timeouts": 0
+    },
+    {
+      "case": "repeat",
+      "arm": "on",
+      "n": 1,
+      "hits": 1,
+      "mean_reused": 1088.0,
+      "prefill_ms": {
+        "n": 1,
+        "p50": 142.713,
+        "p95": null
+      },
+      "correct_ms": {
+        "n": 1,
+        "p50": 4674.635,
+        "p95": null
+      },
+      "timeouts": 0
+    }
+  ],
+  "paired_off_minus_on": {
+    "cold": {
+      "prefill_ms": {
+        "n": 1,
+        "p50": -34.937,
+        "p95": null
+      },
+      "correct_ms": {
+        "n": 1,
+        "p50": -53.775,
+        "p95": null
+      },
+      "same_first_call": 1
+    },
+    "repeat": {
+      "prefill_ms": {
+        "n": 1,
+        "p50": -6.227,
+        "p95": null
+      },
+      "correct_ms": {
+        "n": 1,
+        "p50": -15.385,
+        "p95": null
+      },
+      "same_first_call": 1
+    }
+  },
+  "matched_trials": [
+    {
+      "index": 0,
+      "screen_seed": 13173,
+      "input_id": "input-002",
+      "off": {
+        "first_call": {
+          "name": "click",
+          "arguments": {
+            "x": 750,
+            "y": 750
+          }
+        },
+        "reused_tokens": 0,
+        "prefill_ms": 136.486094,
+        "first_correct_action_ms": 4659.2501774430275
+      },
+      "cold": {
+        "first_call": {
+          "name": "click",
+          "arguments": {
+            "x": 750,
+            "y": 750
+          }
+        },
+        "reused_tokens": 0,
+        "prefill_ms": 175.082613,
+        "first_correct_action_ms": 4639.41166549921
+      },
+      "warm": {
+        "first_call": {
+          "name": "click",
+          "arguments": {
+            "x": 750,
+            "y": 750
+          }
+        },
+        "reused_tokens": 1088,
+        "prefill_ms": 142.712675,
+        "first_correct_action_ms": 4674.634989351034
+      }
+    }
+  ],
+  "revision": "unknown",
+  "tp": 1,
+  "mode": "smoke",
+  "peak_device_MiB": {
+    "off": 75933,
+    "on": 76537
+  },
+  "peak_by_rank_MiB": {
+    "off": {
+      "0": 75933
+    },
+    "on": {
+      "0": 76537
+    }
+  }
+}

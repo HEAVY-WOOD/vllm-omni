@@ -1,0 +1,95 @@
+{
+  "offline_reporter_commit": "b0984118769e085bdf6b2df954e535d804b7ea08",
+  "evidence_format": 1,
+  "original_check": "All 15 files rebuilt from private runs matched live output byte for byte.",
+  "redacted_check": "With input_id aliases in the five JSON summaries, all 15 public files matched a fresh offline build byte for byte.",
+  "standalone": {
+    "first_clicks_on_target": 4,
+    "attempts": 4,
+    "scheduler_trace": false
+  },
+  "runs": [
+    {
+      "run": "default",
+      "verdict": "FAIL",
+      "exit_code": 1,
+      "measured": 140,
+      "warmups": 2,
+      "first_clicks_on_target": 140,
+      "exact_off_on_pairs": 64,
+      "pairs": 70,
+      "trace_matches": 142,
+      "repeat_hits": 10,
+      "repeat_attempts": 10,
+      "original_report_files_matching": 3,
+      "public_report_files_matching": 3
+    },
+    {
+      "run": "invariant",
+      "verdict": "PASS",
+      "exit_code": 0,
+      "measured": 140,
+      "warmups": 2,
+      "first_clicks_on_target": 140,
+      "exact_off_on_pairs": 70,
+      "pairs": 70,
+      "trace_matches": 142,
+      "repeat_hits": 10,
+      "repeat_attempts": 10,
+      "original_report_files_matching": 3,
+      "public_report_files_matching": 3
+    },
+    {
+      "run": "smoke",
+      "verdict": "PASS",
+      "exit_code": 0,
+      "measured": 4,
+      "warmups": 2,
+      "first_clicks_on_target": 4,
+      "exact_off_on_pairs": 2,
+      "pairs": 2,
+      "trace_matches": 6,
+      "repeat_hits": 1,
+      "repeat_attempts": 1,
+      "original_report_files_matching": 3,
+      "public_report_files_matching": 3
+    },
+    {
+      "run": "quickstart",
+      "verdict": "NO_HIT",
+      "exit_code": 2,
+      "measured": 4,
+      "warmups": 2,
+      "first_clicks_on_target": 4,
+      "exact_off_on_pairs": 2,
+      "pairs": 2,
+      "trace_matches": 6,
+      "repeat_hits": 0,
+      "repeat_attempts": 1,
+      "original_report_files_matching": 3,
+      "public_report_files_matching": 3
+    },
+    {
+      "run": "quicklong",
+      "verdict": "PASS",
+      "exit_code": 0,
+      "measured": 4,
+      "warmups": 2,
+      "first_clicks_on_target": 4,
+      "exact_off_on_pairs": 2,
+      "pairs": 2,
+      "trace_matches": 6,
+      "repeat_hits": 1,
+      "repeat_attempts": 1,
+      "original_report_files_matching": 3,
+      "public_report_files_matching": 3
+    }
+  ],
+  "aliases": {
+    "session": 302,
+    "context": 5,
+    "audio": 2,
+    "input": 40
+  },
+  "paired_session_traces": 302
+}

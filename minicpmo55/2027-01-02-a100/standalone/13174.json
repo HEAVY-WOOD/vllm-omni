@@ -1,0 +1,23 @@
+{
+  "id": "0000-single",
+  "case": "single",
+  "arm": "unmeasured",
+  "index": 0,
+  "screen_seed": 13174,
+  "target": [
+    250,
+    250
+  ],
+  "first": {
+    "name": "click",
+    "arguments": {
+      "x": 175,
+      "y": 175
+    }
+  },
+  "correct_ms": 4743.2297468185425,
+  "first_ms": 4743.2297468185425,
+  "calls": 1,
+  "early": false,
+  "stimulus": "input-039"
+}
